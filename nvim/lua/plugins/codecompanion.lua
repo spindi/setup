@@ -9,20 +9,21 @@ return {
   },
 
   opts = {
-    completers = { "codecompanion.nvim" },
+    -- adapters now live under `adapters.http`; top-level
+    -- entries are ignored. The built-in ollama adapter already points at
+    -- http://localhost:11434.
     adapters = {
-      ollama = function()
-        return require("codecompanion.adapters").extend("ollama", {
-          schema = {
-            model = {
-              default = "qwen2.5-coder:1.5b", -- default model
+      http = {
+        ollama = function()
+          return require("codecompanion.adapters").extend("ollama", {
+            schema = {
+              model = {
+                default = "qwen2.5-coder:1.5b", -- default model
+              },
             },
-            env = {
-              url = "http://localhost:11434/v1", -- hostname
-            },
-          },
-        })
-      end,
+          })
+        end,
+      },
     },
     display = {
       action_palette = {
@@ -37,19 +38,11 @@ return {
         },
       },
     },
-    strategies = {
-      cmd = {
-        adapter = "ollama",
-        model = "qwen2.5-coder:1.5b",
-      },
-      chat = {
-        adapter = "ollama",
-        model = "qwen2.5-coder:1.5b",
-      },
-      inline = {
-        adapter = "ollama",
-        model = "qwen2.5-coder:1.5b",
-      },
+    -- `strategies` was renamed to `interactions` (codecompanion v18)
+    interactions = {
+      cmd = { adapter = "ollama" },
+      chat = { adapter = "ollama" },
+      inline = { adapter = "ollama" },
     },
     mcp = {
       servers = {
