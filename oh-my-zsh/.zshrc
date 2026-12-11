@@ -126,6 +126,7 @@ alias mysql="/opt/homebrew/opt/mysql-client@8.0/bin/mysql"
 alias t="eza -T"
 alias top="btop"
 alias claude="DEBUG=0 claude"
+alias plog='~/Documents/Repo/lattice/bin/log'
 export LS_COLORS="$(vivid generate ayu)"
 
 # editor
@@ -188,3 +189,6 @@ cd .
 
 # Open files limit bump
 ulimit -n 10240
+
+# Added by Antigravity IDE
+export PATH="/Users/conor.boyd/.antigravity-ide/antigravity-ide/bin:$PATH"
