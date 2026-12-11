@@ -1,0 +1,3 @@
+# Base markdownlint rules for Markdown edited in Neovim (lua/plugins/nvim_lint.lua passes this
+# to markdownlint-cli2 with --config). A project's own .markdownlint* file overrides these.
+MD013: false # line length
