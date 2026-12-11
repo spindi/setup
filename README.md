@@ -49,6 +49,7 @@ btop rewrites `btop.conf` when it exits, so expect small diffs there after a bto
 | [Karabiner-Elements](https://karabiner-elements.pqrs.org) keyboard remapping | `karabiner/sync.sh --install`, see [its README](macos/karabiner/readme.md) |
 | [Mac Mouse Fix](https://macmousefix.com) mouse settings | `mac_mouse_fix/install.sh`, see [its README](macos/mac_mouse_fix/README.md) |
 | Fewer window animations | `remove_animations.sh` |
+| Faster key repeat (13/1, past the slider limits) | `key_repeat.sh` |
 | Higher open-file limits | `limits.sh` (appends to files in `/etc`, so run once) |
 
 Karabiner and Mac Mouse Fix rewrite their config files, so these are copies, not links. Copy them back
