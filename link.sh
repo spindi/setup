@@ -39,7 +39,7 @@ done
 # Git: include the shared settings from ~/.gitconfig, which stays local to each Mac and holds
 # the name and email. Drop includes of this repo's gitconfig from before it last moved.
 SHARED="$SETUP/config/git/gitconfig"
-git config --global --get-all include.path 2>/dev/null | while read -r path; do
+{ git config --global --get-all include.path 2>/dev/null || true; } | while read -r path; do
   if [ "$path" != "$SHARED" ] && [ "$(basename "$path")" = gitconfig ] && [ ! -e "$path" ]; then
     git config --global --fixed-value --unset include.path "$path"
     echo "Removed stale git include $path"
