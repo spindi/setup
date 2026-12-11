@@ -15,13 +15,14 @@ Needs **Karabiner-Elements 17.0.0 or later** for the K380s HID++ mappings.
 
 ## Use the config
 
-Copy `karabiner.json` into place. Karabiner reloads it automatically:
-
 ```sh
-cp karabiner.json ~/.config/karabiner/karabiner.json
+./sync.sh --install  # copy this repo's config into ~/.config/karabiner (Karabiner reloads it)
+./sync.sh            # copy the live config back here after changing settings in Karabiner
 ```
 
-Karabiner rewrites this file when settings are changed in its UI, so copy it back here after making changes there.
+The config is a copy, not a link. Karabiner replaces `karabiner.json` when it saves, which breaks
+a link to the file. Linking the whole `~/.config/karabiner` folder survives that, but Karabiner's
+root service can't read files under `~/Documents` (macOS privacy protection), so remapping stops.
 
 ## What it does
 
