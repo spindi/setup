@@ -28,7 +28,8 @@ Everything is set per device: nothing applies to other keyboards.
 |---|---|
 | Built-in keyboard | `§` → `` ` `` (UK layout fix) |
 | Pebble K380s | `§` → `` ` `` (UK layout fix) |
-| Pebble K380s | F4 → ⌃⌥F (toggle maximise) |
+| Pebble K380s | Right Command → Ctrl+Globe, for the window shortcuts (its own Fn key never reaches the Mac) |
+| Pebble K380s | F4 → Fn+⌃F (Fill, the macOS default shortcut) |
 | Pebble K380s | Dictation key → ⌥Space |
 | Pebble K380s | Screen Capture key → ⌃⇧⌘4 (area to clipboard) |
 | Pebble K380s | Search key → ⌘Space (Spotlight) |
