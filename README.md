@@ -51,9 +51,9 @@ settings in Karabiner's UI.
 
 ## New machine
 
-1. Install [Homebrew](https://brew.sh), then Oh My Zsh and the zsh plugins with `oh-my-zsh/install.sh`.
-2. Install the command-line tools the shell config expects:
-   `brew install starship eza vivid fzf fd bat git-delta glab lazygit btop neovim`
+1. Install [Homebrew](https://brew.sh).
+2. Run `oh-my-zsh/install.sh`. It installs Oh My Zsh, the zsh plugins, the command-line tools the shell
+   config uses and the terminal font, skipping anything already there.
 3. Create the symlinks above, run `git/install.sh`, and copy `karabiner/karabiner.json`.
 
 Machine-specific shell settings go in `~/.partnerize`, which `.zshrc` loads if it exists and which is not
