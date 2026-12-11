@@ -1,10 +1,14 @@
-block/block_file.txt
-charles/block_file_for_charles.xml 
-fish/config/fish_variables
-lazygit/state.yml
-nvim/lazy-lock.json
-nvim/lazyvim.json
-qutebrowser/catppuccin
-screen/exchange
-solarized
 .DS_Store
+
+# Written by the tools at run time
+config/lazygit/state.yml
+config/nvim/lazy-lock.json
+config/nvim/lazyvim.json
+
+# Old, kept for reference
+archive/dev/block/block_file.txt
+archive/dev/charles/block_file_for_charles.xml 
+archive/shells/fish/config/fish_variables
+archive/linux/qutebrowser/catppuccin
+archive/terminals/screen/exchange
+solarized

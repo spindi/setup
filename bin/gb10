@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# List the 10 branches on origin with the most recent last commit, newest first, showing
+# that commit's date and author. Run it in a git repo, after a git fetch to be up to date.
+
+set -euo pipefail
+
+git for-each-ref --sort=-creatordate --count=10 --format='%(creatordate:short) %(refname:short) [%(authorname)]' refs/remotes/origin
