@@ -1,15 +1,30 @@
-[http]
-	postBuffer = 104857600
-[user]
-	email = news@spindicator.com
-	name = Conor Boyd
-[credential]
-	helper = store
-[diff]
-	tool = vimdiff
-[difftool "vimdiff"]
-	cmd = $(brew --prefix nvim)/bin/nvim -d \"$LOCAL\" \"$REMOTE\"
+# Shared git settings, included from ~/.gitconfig on each Mac (see install.sh).
+# Identity (user.name / user.email) is not in here: it stays in ~/.gitconfig, outside this repo.
+
 [core]
-  editor = $(brew --prefix nvim)/bin/nvim
-[difftool]
-	prompt = false
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	# n / N jump between files in a diff
+	navigate = true
+	dark = true
+
+[diff]
+	algorithm = histogram
+	colorMoved = default
+[merge]
+	conflictStyle = zdiff3
+
+[push]
+	autoSetupRemote = true
+[fetch]
+	prune = true
+[rebase]
+	autoStash = true
+[init]
+	defaultBranch = main
+
+[alias]
+	# Delete local branches whose upstream has been deleted
+	gone = "!git fetch -p && git for-each-ref --format '%(refname:short) %(upstream:track)' | awk '$2 == \"[gone]\" {print $1}' | xargs -r git branch -D"

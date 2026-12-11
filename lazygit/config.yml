@@ -16,16 +16,19 @@ gui:
 quitOnTopLevelReturn: true
 customCommands: # https://github.com/jesseduffield/lazygit/wiki/Custom-Commands-Compendium
   - key: b
-    command: tig blame -- {{.SelectedFile.Name}}
+    command: git blame -- {{.SelectedFile.Name | quote}}
     context: files
+    output: terminal
     description: Blame file at tree
   - key: b
-    command: tig blame {{.SelectedSubCommit.Sha}} -- {{.SelectedCommitFile.Name}}
+    command: git blame {{.SelectedCommit.Hash}} -- {{.SelectedCommitFile.Name | quote}}
     context: commitFiles
+    output: terminal
     description: Blame file at revision
   - key: B
-    command: tig blame -- {{.SelectedCommitFile.Name}}
+    command: git blame -- {{.SelectedCommitFile.Name | quote}}
     context: commitFiles
+    output: terminal
     description: Blame file at tree
 git:
   diffRenderers:

@@ -1,10 +1,3 @@
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
-
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time Oh My Zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
@@ -72,7 +65,13 @@ fi
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(brew fzf git python z brew zsh-autosuggestions fast-syntax-highlighting zsh-history-substring-search web-search dotenv)
+plugins=(brew fzf git python z zsh-autosuggestions fast-syntax-highlighting zsh-history-substring-search web-search dotenv)
+
+# Completion paths go in before Oh My Zsh, so its single compinit picks them up:
+# Homebrew's (the brew plugin only adds them after compinit has run) and Docker Desktop's.
+# Setting HOMEBREW_PREFIX also saves the brew plugin a `brew --prefix` call on every start.
+export HOMEBREW_PREFIX="${HOMEBREW_PREFIX:-/opt/homebrew}"
+fpath=($HOMEBREW_PREFIX/share/zsh/site-functions $HOME/.docker/completions $fpath)
 
 export ZSH="$HOME/.oh-my-zsh"
 source $ZSH/oh-my-zsh.sh
@@ -107,7 +106,7 @@ source $ZSH/oh-my-zsh.sh
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
 export PATH=/opt/homebrew/bin:$HOME/go/bin:$HOME/.local/bin:$PATH
-export XDG_CONFIG_HOME=/Users/conor.boyd/.config
+export XDG_CONFIG_HOME=$HOME/.config
 
 alias h="history"
 
@@ -127,7 +126,13 @@ alias t="eza -T"
 alias top="btop"
 alias claude="DEBUG=0 claude"
 alias plog='~/Documents/Repo/lattice/bin/log'
-export LS_COLORS="$(vivid generate ayu)"
+# LS_COLORS from vivid, cached; regenerated when vivid is upgraded
+_ls_colors_cache="${XDG_CACHE_HOME:-$HOME/.cache}/vivid-ayu.ls_colors"
+if [[ ! -s $_ls_colors_cache || $_ls_colors_cache -ot ${commands[vivid]:A} ]]; then
+  mkdir -p "${_ls_colors_cache:h}" && vivid generate ayu >| "$_ls_colors_cache"
+fi
+export LS_COLORS="$(<$_ls_colors_cache)"
+unset _ls_colors_cache
 
 # editor
 export VISUAL=vi
@@ -146,17 +151,7 @@ export FZF_DEFAULT_OPTS='--height=80% --preview="bat --color=always {}" --previe
 export FZF_CTRL_R_OPTS="--preview=''"
 export FZF_DEFAULT_COMMAND='fd'
 
-# The following lines have been added by Docker Desktop to enable Docker CLI completions.
-fpath=(/Users/conor.boyd/.docker/completions $fpath)
-autoload -Uz compinit
-compinit
-# End of Docker CLI completions
-
 export HARAMBE_ROOT="$HOME/Documents/Repo/partnerize"
-
-# Gitlab completions
-# source <(glab completion -s zsh); compdef _glab glab # p10k did not like the output
-source <(glab completion -s zsh 1>/dev/null 2>&1); compdef _glab glab
 
 # Starship prompt
 eval "$(starship init zsh)"
@@ -165,7 +160,7 @@ eval "$(starship init zsh)"
 source ~/Documents/Repo/setup/oh-my-zsh/chpwd_virtual.sh
 
 # partnerize specific
-source ~/.partnerize
+[[ -f ~/.partnerize ]] && source ~/.partnerize
 
 # histroy control, no dups
 export HISTSIZE=1000000
@@ -175,7 +170,7 @@ setopt HIST_FIND_NO_DUPS
 setopt HIST_REDUCE_BLANKS
 
 # Added by LM Studio CLI (lms)
-export PATH="$PATH:/Users/conor.boyd/.lmstudio/bin"
+export PATH="$PATH:$HOME/.lmstudio/bin"
 # End of LM Studio CLI section
 
 # Claude code branch picker
@@ -191,4 +186,4 @@ cd .
 ulimit -n 10240
 
 # Added by Antigravity IDE
-export PATH="/Users/conor.boyd/.antigravity-ide/antigravity-ide/bin:$PATH"
+export PATH="$HOME/.antigravity-ide/antigravity-ide/bin:$PATH"
