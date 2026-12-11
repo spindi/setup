@@ -154,7 +154,10 @@ export FZF_DEFAULT_COMMAND='fd'
 export HARAMBE_ROOT="$HOME/Documents/Repo/partnerize"
 
 # Starship prompt
-eval "$(starship init zsh)"
+# Plain prompt inside mc's subshell: mc can't detect starship's prompt and stalls on start.
+if [ -z "$MC_SID" ]; then
+  eval "$(starship init zsh)"
+fi
 
 # virtual enable / disable
 source ~/Documents/Repo/setup/oh-my-zsh/chpwd_virtual.sh
