@@ -26,7 +26,8 @@ Everything is set per device: nothing applies to other keyboards.
 
 | Device | Mapping |
 |---|---|
-| Built-in keyboard | `§` → `` ` `` (UK layout fix) |
+| Built-in keyboard | `§` → `` ` ``, and Shift+`§` → `~` (UK layout fix) |
+| Built-in keyboard | Fn+`§` → `§`, and Fn+Shift+`§` → `±` (the key's own characters) |
 | Pebble K380s | `§` → `` ` `` (UK layout fix) |
 | Pebble K380s | Right Command → Ctrl+Globe, for the window shortcuts (its own Fn key never reaches the Mac) |
 | Pebble K380s | F4 → Fn+⌃F (Fill, the macOS default shortcut) |
@@ -35,10 +36,12 @@ Everything is set per device: nothing applies to other keyboards.
 | Pebble K380s | Search key → ⌘Space (Spotlight) |
 | Built-in keyboard and K380s | Right Option → ⌥⌘V (paste tool) |
 
-The UK fix and the K380s keys are under each device's `devices` entry. The built-in keyboard
-reports different IDs on each Mac, so it has two entries: one with no vendor or product ID, and
-one for the MacBook Air (M1), whose keyboard is vendor 1452, product 641. The paste rule is a complex modification
-limited to those two keyboards with a `device_if` condition.
+The K380s keys, including its UK fix, are under its `devices` entry. Its own Fn key never reaches
+the Mac, so it has no Fn+`§` mapping.
+
+The built-in keyboard's `§` mappings and the paste rule are complex modifications, limited with a
+`device_if` condition. `is_built_in_keyboard` matches the built-in keyboard on both Macs, though
+each reports different vendor and product IDs.
 
 ## K380s notes
 
