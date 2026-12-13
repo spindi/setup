@@ -25,7 +25,6 @@ brew "btop"
 brew "midnight-commander"
 brew "yq"
 brew "visidata"
-brew "rtk"
 brew "pipx"                       # then: pipx install doq
 brew "opencode"
 cask "claude-code"
@@ -41,3 +40,9 @@ cask "dbeaver-community"
 cask "deltachat"
 cask "vivaldi"
 cask "weballoon"
+
+# Removed, and not to be reinstalled:
+# - rtk: shortened command output for AI coding tools. Little saving, and its filtered output
+#   garbled what the tools saw. Uninstalled 2026-12-13: brew uninstall rtk
+# - snip (cask from edouard-claude/tap): did the same job as rtk. Uninstalled and untapped
+#   2026-12-13: brew uninstall --cask snip && brew untap edouard-claude/tap
