@@ -39,7 +39,8 @@ cask "dimentium/autoraise/autoraiseapp"
 cask "dbeaver-community"
 cask "deltachat"
 cask "vivaldi"
-cask "weballoon"
+# WeBalloon (websites as desktop apps) has no Homebrew cask: download the .dmg from
+# https://weballoon.app/download or https://github.com/weballoon/weballoon/releases
 
 # Removed, and not to be reinstalled:
 # - rtk: shortened command output for AI coding tools. Little saving, and its filtered output
