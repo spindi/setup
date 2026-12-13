@@ -35,7 +35,9 @@ Everything is set per device: nothing applies to other keyboards.
 | Pebble K380s | Search key → ⌘Space (Spotlight) |
 | Built-in keyboard and K380s | Right Option → ⌥⌘V (paste tool) |
 
-The UK fix and the K380s keys are under each device's `devices` entry. The paste rule is a complex modification
+The UK fix and the K380s keys are under each device's `devices` entry. The built-in keyboard
+reports different IDs on each Mac, so it has two entries: one with no vendor or product ID, and
+one for the MacBook Air (M1), whose keyboard is vendor 1452, product 641. The paste rule is a complex modification
 limited to those two keyboards with a `device_if` condition.
 
 ## K380s notes
