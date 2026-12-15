@@ -33,13 +33,19 @@ Everything is set per device: nothing applies to other keyboards.
 | Pebble K380s | F4 → Fn+⌃F (Fill, the macOS default shortcut) |
 | Pebble K380s | Dictation key → ⌥Space |
 | Pebble K380s | Screen Capture key → ⌃⇧⌘4 (area to clipboard) |
+| Pebble K380s | ⌘⇧4 → ⌃⇧⌘4, so the Screen Capture key still copies to the clipboard when HID++ is not active |
 | Pebble K380s | Search key → ⌘Space (Spotlight) |
 | Built-in keyboard and K380s | Right Option → ⌥⌘V (paste tool) |
 
 The K380s keys, including its UK fix, are under its `devices` entry. Its own Fn key never reaches
 the Mac, so it has no Fn+`§` mapping.
 
-The built-in keyboard's `§` mappings and the paste rule are complex modifications, limited with a
+HID++ often fails to activate after the K380s reconnects (the core service log shows "no HID++
+reply after 3 attempts"). The Screen Capture key then sends its default ⌘⇧4, which saves a file to
+the Desktop. The ⌘⇧4 rule catches that, so the key copies to the clipboard either way. This also
+means typing ⌘⇧4 on the K380s copies to the clipboard.
+
+The built-in keyboard's `§` mappings, the paste rule and the ⌘⇧4 rule are complex modifications, limited with a
 `device_if` condition. `is_built_in_keyboard` matches the built-in keyboard on both Macs, though
 each reports different vendor and product IDs.
 

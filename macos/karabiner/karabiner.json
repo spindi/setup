@@ -97,6 +97,44 @@
                 ]
               }
             ]
+          },
+          {
+            "description": "K380s: Screen Capture key copies the area to the clipboard when HID++ is not active (\u2318\u21e74 \u2192 \u2303\u21e7\u23184)",
+            "manipulators": [
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "4",
+                  "modifiers": {
+                    "mandatory": [
+                      "command",
+                      "shift"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "4",
+                    "modifiers": [
+                      "left_command",
+                      "left_control",
+                      "left_shift"
+                    ]
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "device_if",
+                    "identifiers": [
+                      {
+                        "vendor_id": 1133,
+                        "product_id": 45943
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
