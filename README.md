@@ -38,7 +38,7 @@ btop rewrites `btop.conf` when it exits, so expect small diffs there after a bto
 
 | Command | Does |
 |---|---|
-| `bn` | Prints a branch name for a Jira work item, e.g. `bn AUTO-123` (uses `acli`) |
+| `bn` | Prints a branch name for a Jira work item, e.g. `bn AUTO-123` (uses `acli` and `jq`, installed by the Brewfile) |
 | `gb10` | Lists the 10 newest branches on `origin` |
 | `basic-decode` | Decodes an HTTP Basic auth header or value |
 
@@ -70,7 +70,12 @@ here after changing settings in the apps.
    ```
 
 2. Machine-specific shell settings go in `~/.partnerize`, which `.zshrc` loads if it exists and which is
-   not in this repo.
+   not in this repo. Put Partnerize and lattice-specific paths there, for example:
+
+   ```sh
+   export HARAMBE_ROOT="$HOME/Documents/Repo/partnerize"
+   alias plog="$HOME/Documents/Repo/lattice/bin/log"
+   ```
 
 ## After pulling
 

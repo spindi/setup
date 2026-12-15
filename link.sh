@@ -9,8 +9,14 @@ link() { # link <file in this repo> <where it goes>
   local src="$SETUP/$1" dest="$2"
   mkdir -p "$(dirname "$dest")"
   if [ -e "$dest" ] && [ ! -L "$dest" ]; then
-    mv "$dest" "$dest.backup"
-    echo "Moved existing $dest to $dest.backup"
+    local backup="$dest.backup"
+    local n=1
+    while [ -e "$backup" ] || [ -L "$backup" ]; do
+      backup="$dest.backup.$n"
+      n=$((n + 1))
+    done
+    mv "$dest" "$backup"
+    echo "Moved existing $dest to $backup"
   fi
   ln -sfn "$src" "$dest"
   echo "$dest -> $1"

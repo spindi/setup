@@ -21,6 +21,9 @@ brew "glab"
 brew "lazygit"
 
 # Command-line tools
+tap "atlassian/homebrew-acli" # Jira helper `bn` in bin/; authenticate with `acli` after install
+brew "acli"
+brew "jq"                         # parses ACLI's JSON output in `bn`
 brew "btop"
 brew "midnight-commander"
 brew "yq"

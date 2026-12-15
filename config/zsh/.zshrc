@@ -125,7 +125,6 @@ alias mysql="/opt/homebrew/opt/mysql-client@8.0/bin/mysql"
 alias t="eza -T"
 alias top="btop"
 alias claude="DEBUG=0 claude"
-alias plog='~/Documents/Repo/lattice/bin/log'
 # LS_COLORS from vivid, cached; regenerated when vivid is upgraded
 _ls_colors_cache="${XDG_CACHE_HOME:-$HOME/.cache}/vivid-ayu.ls_colors"
 if [[ ! -s $_ls_colors_cache || $_ls_colors_cache -ot ${commands[vivid]:A} ]]; then
@@ -151,8 +150,6 @@ export FZF_DEFAULT_OPTS='--height=80% --preview="bat --color=always {}" --previe
 export FZF_CTRL_R_OPTS="--preview=''"
 export FZF_DEFAULT_COMMAND='fd'
 
-export HARAMBE_ROOT="$HOME/Documents/Repo/partnerize"
-
 # Starship prompt
 # Plain prompt inside mc's subshell: mc can't detect starship's prompt and stalls on start.
 if [ -z "$MC_SID" ]; then
@@ -162,7 +159,7 @@ fi
 # virtual enable / disable
 source "${${(%):-%N}:A:h}/chpwd_virtual.sh"
 
-# partnerize specific
+# Machine-specific settings, including Partnerize and lattice paths.
 [[ -f ~/.partnerize ]] && source ~/.partnerize
 
 # histroy control, no dups

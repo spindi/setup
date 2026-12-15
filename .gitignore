@@ -2,7 +2,6 @@
 
 # Written by the tools at run time
 config/lazygit/state.yml
-config/nvim/lazy-lock.json
 config/nvim/lazyvim.json
 
 # Old, kept for reference
