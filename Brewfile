@@ -30,6 +30,7 @@ brew "yq"
 brew "visidata"
 brew "pipx"                       # then: pipx install doq
 brew "opencode"
+cask "opencode-desktop"           # updates itself
 cask "claude-code"
 
 # macOS
