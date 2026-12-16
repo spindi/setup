@@ -8,9 +8,20 @@
         "baseURL": "http://localhost:11434/v1"
       },
       "models": {
-        "qwen3.8": {
-          "name": "qwen3.8"
+        "ornith:9b": {
+          "name": "Ornith 9B"
+        },
+        "mimo-v2.6:9b-q4_K_M": {
+          "name": "MiMo V2.6 9B"
         }
+      }
+    }
+  },
+  "mcp": {
+    "servers": {
+      "xcode": {
+        "type": "local",
+        "command": ["xcrun", "mcpbridge"]
       }
     }
   }
