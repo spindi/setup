@@ -1,0 +1,28 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "ollama": {
+      "package": "aisdk:@ai-sdk/openai-compatible",
+      "name": "Ollama",
+      "settings": {
+        "baseURL": "http://localhost:11434/v1"
+      },
+      "models": {
+        "ornith:9b": {
+          "name": "Ornith 9B"
+        },
+        "mimo-v2.6:9b-q4_K_M": {
+          "name": "MiMo V2.6 9B"
+        }
+      }
+    }
+  },
+  "mcp": {
+    "servers": {
+      "xcode": {
+        "type": "local",
+        "command": ["xcrun", "mcpbridge"]
+      }
+    }
+  }
+}

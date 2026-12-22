@@ -1,0 +1,2 @@
+# ripgrep 
+brew install rg

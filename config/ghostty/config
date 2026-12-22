@@ -1,0 +1,31 @@
+theme = dark:TokyoNight Night, light:TokyoNight Day
+
+# override
+background = 090909
+font-family = FiraCode Nerd Font Mono
+unfocused-split-opacity = 0.85
+unfocused-split-fill = 676767
+split-divider-color = 555555
+link-url = true
+
+# cursor
+cursor-style = block
+cursor-style-blink = true
+shell-integration-features = no-cursor
+cursor-color = ff00ff
+cursor-text = ffffff
+
+# keybinds
+keybind = cmd+[=goto_split:left
+keybind = cmd+]=goto_split:right
+
+keybind = cmd+left=previous_tab
+keybind = cmd+up=move_tab:-1
+keybind = cmd+right=next_tab
+keybind = cmd+down=move_tab:1
+
+# cmd + shift + enter = split zoom
+keybind = cmd+shift+up=new_split:up
+keybind = cmd+shift+down=new_split:down
+keybind = cmd+shift+left=new_split:left
+keybind = cmd+shift+right=new_split:right

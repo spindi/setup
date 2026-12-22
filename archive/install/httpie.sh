@@ -1,0 +1,2 @@
+# httpie
+brew install httpie

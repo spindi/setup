@@ -1,0 +1,81 @@
+# Get rid of Apple zsh warning
+# export BASH_SILENCE_DEPRECATION_WARNING=1
+
+# List
+#export CLICOLOR=1
+#export LSCOLORS=ExFxBxDxCxegedabagacad
+eval $(dircolors /home/spindicator/Setup/bash/dircolors.256dark)
+
+# Export the DISPLAY for the local X11 (VcXsrv)
+export DISPLAY=:0
+
+# Make sure that we clear out anything existing
+unalias -a
+
+# History file setup
+HISTSIZE=999999
+HISTFILESIZE=999999
+HISTTIMEFORMAT="%Y%m%d-%T "
+HISTIGNORE="&:pwd:ls:[bf]g:exit:[ \t]*"
+
+# Alias
+alias d='docker'
+alias dc='docker-compose'
+alias dm='docker-machine'
+alias dt='cd ~/Documents/Work/Reason.co/DeutscheTelekom/'
+alias h='history'
+# alias v='/usr/local/bin/vim'
+# alias vi='/usr/local/bin/vim'
+alias ll='ls -alGFh'
+alias ls='ls --color=auto'
+alias mtail='multitail'
+alias n='nano -i'
+alias grep='grep --color=auto'
+# alias emacs='/usr/local/bin/emacs'
+alias epochtodate='date -r' # mac os x 
+
+# Visual and Git editor setting
+export VISUAL=vi
+export EDITOR="$VISUAL"
+
+# ulimit -n 2048 # Open files
+# ulimit -u 1024 # Max User Processes
+
+export PATH=/usr/local/sbin:/usr/local/bin:/home/spindicator/.local/bin:$PATH
+
+# Prompt
+GIT_PS1_SHOWDIRTYSTATE=true
+source ~/Setup/git/completion.sh
+source ~/Setup/bash/prompt.sh
+
+# AWS
+export AWS_SDK_LOAD_CONFIG=1
+
+# API Tokens
+source ~/.ssh/tokens.sh
+
+## >>> conda initialize >>>
+## !! Contents within this block are managed by 'conda init' !!
+#__conda_setup="$('/anaconda3/bin/conda' 'shell.bash' 'hook' 2> /dev/null)"
+#if [ $? -eq 0 ]; then
+#    eval "$__conda_setup"
+#else
+#    if [ -f "/anaconda3/etc/profile.d/conda.sh" ]; then
+#        . "/anaconda3/etc/profile.d/conda.sh"
+#    else
+#        export PATH="/anaconda3/bin:$PATH"
+#    fi
+#fi
+#unset __conda_setup
+## <<< conda initialize <<<
+
+# Screen
+touch /tmp/screen-exchange
+
+# Docker
+export DOCKER_HOST=tcp://localhost:2375
+
+complete -C /usr/bin/terraform terraform
+. "$HOME/.cargo/env"
+
+[ -f ~/.fzf.bash ] && source ~/.fzf.bash

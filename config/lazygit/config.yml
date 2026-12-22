@@ -1,0 +1,35 @@
+os:
+  editPreset: 'nvim'
+gui:
+  theme:
+    activeBorderColor:
+      - yellow
+      - bold
+    inactiveBorderColor:
+      - '#888888'
+    selectedLineBgColor:
+      - '#222222'
+      - bold
+    optionsTextColor:
+      - green
+  nerdFontsVersion: "3"
+quitOnTopLevelReturn: true
+customCommands: # https://github.com/jesseduffield/lazygit/wiki/Custom-Commands-Compendium
+  - key: b
+    command: git blame -- {{.SelectedFile.Name | quote}}
+    context: files
+    output: terminal
+    description: Blame file at tree
+  - key: b
+    command: git blame {{.SelectedCommit.Hash}} -- {{.SelectedCommitFile.Name | quote}}
+    context: commitFiles
+    output: terminal
+    description: Blame file at revision
+  - key: B
+    command: git blame -- {{.SelectedCommitFile.Name | quote}}
+    context: commitFiles
+    output: terminal
+    description: Blame file at tree
+git:
+  diffRenderers:
+    - command: delta --dark --paging=never
