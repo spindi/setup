@@ -28,6 +28,7 @@ brew "btop"
 brew "midnight-commander"
 brew "yq"
 brew "visidata"
+brew "poppler"                    # PDF tools: pdftotext, pdftoppm, pdfinfo
 brew "pipx"                       # then: pipx install doq
 brew "opencode"
 cask "opencode-desktop"           # updates itself
