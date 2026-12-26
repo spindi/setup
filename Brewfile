@@ -33,6 +33,7 @@ brew "pipx"                       # then: pipx install doq
 brew "opencode"
 cask "opencode-desktop"           # updates itself
 cask "claude-code"
+npm "torlnk"                      # torrent finder and downloader TUI; needs node (above)
 
 # macOS
 cask "karabiner-elements"         # config in macos/karabiner
